@@ -1,0 +1,90 @@
+:root {
+  --yukata: #1f2c52; /* 文字: 浴衣の藍 */
+  --evening: #dbe7ea; /* 背景: 夕方の空気 */
+  --shoji: #f8fbfb; /* 面 */
+  --coil: #2f6b4a; /* 線香の緑 */
+  --ash: #b3c2c4; /* 燃えたあとの灰 */
+  --ember: #c9341a; /* 火 */
+  color-scheme: light;
+  font: 1rem/1.6 "Hiragino Maru Gothic ProN", "Zen Maru Gothic", "BIZ UDPGothic", "Noto Sans JP", system-ui, sans-serif;
+  color: var(--yukata);
+  background: var(--evening);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1 { font-size: 1.25rem; }
+h2 { font-size: 1.25rem; }
+
+button, .send {
+  font: inherit; font-weight: 600; color: inherit; cursor: pointer;
+  min-height: 2.75rem; padding: 0.4rem 1rem;
+  border: 1.5px solid currentColor; border-radius: 0.6rem; background: transparent;
+}
+.primary { color: var(--shoji); background: var(--yukata); border-color: var(--yukata); }
+.quiet { border-color: transparent; }
+button:disabled { opacity: 0.5; cursor: default; }
+:focus-visible, .send:focus-within { outline: 3px solid var(--ember); outline-offset: 3px; }
+input:not([type="file"]) {
+  font: inherit; color: inherit; width: 100%; min-height: 2.75rem; padding: 0.4rem 0.75rem;
+  border: 1.5px solid var(--yukata); border-radius: 0.6rem; background: #fff;
+}
+.error { color: var(--ember); font-weight: 600; }
+.error:empty { display: none; }
+
+/* 残り時間の線香 */
+.coil { display: block; fill: none; stroke-linecap: round; }
+.coil .ash { stroke: var(--ash); stroke-width: 1.5; stroke-dasharray: 0.5 3.5; }
+.coil .left { stroke: var(--coil); stroke-width: 4; }
+.coil .ember { fill: var(--ember); }
+
+.gate { max-width: 24rem; min-height: 100svh; margin: auto; padding: 2rem 1.5rem; display: grid; align-content: center; gap: 1rem; }
+.gate .coil { width: 9rem; margin-left: -0.5rem; }
+.gate h1 { font-size: 2rem; line-height: 1.2; }
+.gate form { display: grid; gap: 1rem; }
+.gate label { display: grid; gap: 0.25rem; font-weight: 600; }
+.gate a { color: inherit; }
+
+#app { max-width: 40rem; margin: auto; padding: 0 1rem calc(7rem + env(safe-area-inset-bottom)); }
+header { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 0; }
+#open-menu { margin-right: -1rem; }
+.notice { padding: 0.75rem 1rem; margin-bottom: 1rem; border-radius: 0.6rem; color: var(--shoji); background: var(--ember); }
+
+.item { background: var(--shoji); border-radius: 0.9rem; overflow: hidden; margin-bottom: 1.25rem; }
+.item img, .item video { display: block; width: 100%; max-height: 70svh; object-fit: contain; background: var(--yukata); }
+.item audio { display: block; width: 100%; padding: 1rem 1rem 0; }
+.info { display: grid; grid-template: auto 1fr / 1fr auto; gap: 0.25rem 1rem; padding: 0.9rem 1rem; }
+.name { font-weight: 600; overflow-wrap: anywhere; line-height: 1.4; }
+.meta { font-size: 0.875rem; }
+.time { grid-column: 2; grid-row: 1 / 3; display: grid; justify-items: center; font-size: 0.875rem; }
+.time .coil { width: 3.5rem; }
+.actions { grid-column: 1 / -1; display: flex; gap: 0.5rem; margin-top: 0.25rem; }
+.actions a {
+  display: inline-grid; place-items: center; min-height: 2.75rem; padding: 0.4rem 1.25rem;
+  color: inherit; font-weight: 600; text-decoration: none; border: 1.5px solid; border-radius: 0.6rem;
+}
+.actions button { color: var(--ember); }
+
+.upload { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 1rem; padding: 0 0 1rem; }
+.upload progress { grid-column: 1 / -1; width: 100%; height: 0.5rem; accent-color: var(--coil); }
+.upload .name { font-size: 0.95rem; }
+
+#empty { padding: 3rem 0; }
+#empty .coil { width: 8rem; margin: 0 0 1.5rem -0.5rem; }
+
+.send {
+  position: fixed; left: 50%; translate: -50% 0; bottom: calc(1rem + env(safe-area-inset-bottom));
+  width: min(38rem, calc(100% - 2rem)); min-height: 3.5rem; display: grid; place-items: center;
+}
+.send input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; }
+.dropping .send { background: var(--coil); }
+
+dialog { width: min(26rem, calc(100% - 2rem)); padding: 1.5rem; border: 0; border-radius: 0.9rem; color: inherit; background: var(--shoji); }
+dialog::backdrop { background: rgb(31 44 82 / 0.55); }
+#admin, #invite-result { display: grid; gap: 0.75rem; margin: 1rem 0; }
+#members li { display: flex; align-items: center; justify-content: space-between; min-height: 3rem; overflow-wrap: anywhere; }
+#members button { color: var(--ember); flex: none; }
+.row { display: flex; justify-content: space-between; margin-top: 1rem; }
+.row .quiet { margin-left: -1rem; }

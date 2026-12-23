@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "communic",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "public" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "communic-db",
+      // `npx wrangler d1 create communic-db` で表示されるIDに置き換える
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "communic-files" }],
+  // 期限切れの本体を10分ごとに削除
+  "triggers": { "crons": ["*/10 * * * *"] }
+}
